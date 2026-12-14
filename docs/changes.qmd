@@ -8,6 +8,8 @@
   with Python 3.15 wheels), `python-dateutil>=2.9.0` and `six>=1.16.0`
   (needed for `six.moves` on Python 3.12 and newer). libtaxii is tested with
   lxml 6.2, python-dateutil 2.9 and 4.0, and six 1.16 and 1.17.
+- Declare the license as the SPDX expression `BSD-3-Clause`. Building from
+  source now requires setuptools 77 or newer.
 
 ## 1.2.0 (2026-11-23)
 

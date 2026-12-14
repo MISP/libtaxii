@@ -41,7 +41,9 @@ setup(
     url='https://github.com/MISP/libtaxii',
     version=get_version(),
     packages=find_packages(),
-    license='BSD',
+    license_expression='BSD-3-Clause',
+    license_files=['LICENSE.txt'],
+    python_requires='>=3.11',
     install_requires=install_requires,
     scripts=[
         'libtaxii/scripts/collection_information_client.py',
