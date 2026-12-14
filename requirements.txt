@@ -1,5 +1,5 @@
-Sphinx>=7.2
-pytest>=7.4
+Sphinx>=9.0
+pytest>=9.0
 tox>=4
 bumpversion==0.5.3
 

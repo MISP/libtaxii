@@ -18,8 +18,8 @@ jobs:
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: "1.9.38"
-      - run: uv venv --python 3.14
-      - run: uv pip install -e . 'Sphinx>=7.2'
+      - run: uv venv --python 3.15
+      - run: uv pip install -e . 'Sphinx>=9.0'
       - run: uv run --no-project python docs/render_api.py
       - run: uv run --no-project quarto render docs
       - name: Check internal links and anchors

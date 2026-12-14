@@ -5,7 +5,6 @@
 
 from io import open
 from os.path import abspath, dirname, join
-import sys
 
 from setuptools import setup, find_packages
 
@@ -27,27 +26,11 @@ def get_long_description():
         return f.read()
 
 
-py_maj, py_minor = sys.version_info[:2]
-if (py_maj, py_minor) < (2, 6) or (py_maj == 3 and py_minor < 3):
-    raise Exception('libtaxii requires Python 2.6, 2.7 or 3.3+')
-
-
 install_requires = [
-    'python-dateutil>=1.4.1',
-    'six>=1.12.0',
+    'lxml>=6.2.0',
+    'python-dateutil>=2.9.0',
+    'six>=1.16.0',
 ]
-
-# lxml has dropped support for Python 2.6, 3.3 after version 4.2.6
-if (py_maj, py_minor) == (2, 6) or (py_maj, py_minor) == (3, 3):
-    install_requires.append('lxml>=2.2.3,<4.3.0')
-# lxml has dropped support for Python 2.6, 3.3, 3.4 after version 4.4.0
-elif (py_maj, py_minor) == (2, 6) or (py_maj, py_minor) == (3, 4):
-    install_requires.append('lxml>=2.2.3,<4.4.0')
-else:
-    install_requires.append('lxml>=2.2.3')
-
-if (py_maj, py_minor) < (2, 7):
-    install_requires.append('argparse')
 
 setup(
     name='misp-libtaxii',
@@ -93,23 +76,14 @@ setup(
     classifiers=[
         'Development Status :: 5 - Production/Stable',
         'Intended Audience :: Developers',
-        'License :: OSI Approved :: BSD License',
         'Operating System :: OS Independent',
-        'Programming Language :: Python :: 2',
-        'Programming Language :: Python :: 2.6',
-        'Programming Language :: Python :: 2.7',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.3',
-        'Programming Language :: Python :: 3.4',
-        'Programming Language :: Python :: 3.5',
-        'Programming Language :: Python :: 3.6',
-        'Programming Language :: Python :: 3.7',
-        'Programming Language :: Python :: 3.8',
-        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3 :: Only',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
         'Programming Language :: Python :: 3.14',
+        'Programming Language :: Python :: 3.15',
     ],
     project_urls={
         'Documentation': 'https://misp.github.io/libtaxii/',

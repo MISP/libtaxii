@@ -31,13 +31,13 @@ intuitive both to Python developers and XML developers.
 Installation
 ------------
 
-The test suite runs on Python 3.10 through 3.14. Use
+The test suite runs on Python 3.11 through 3.15. Use
 `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ to create a
 virtual environment and install this checkout from the repository root.
 
 .. code-block:: bash
 
-    uv venv --python 3.14
+    uv venv --python 3.15
     source .venv/bin/activate
     uv pip install -e .
     python -c "import libtaxii; print(libtaxii.__version__)"

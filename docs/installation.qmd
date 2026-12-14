@@ -1,6 +1,6 @@
 # Installation
 
-libtaxii's test suite runs on Python 3.10 through 3.14. Use a virtual
+libtaxii's test suite runs on Python 3.11 through 3.15. Use a virtual
 environment to keep libtaxii and its dependencies separate from other projects.
 
 ## Install a published release
@@ -26,7 +26,7 @@ because both packages install the same files.
 From the repository root, install the local source in editable mode:
 
 ```bash
-uv venv --python 3.14
+uv venv --python 3.15
 source .venv/bin/activate
 uv pip install -e .
 python -c "import libtaxii; print(libtaxii.__version__)"
@@ -37,7 +37,7 @@ To run the discovery client's help directly from the checkout in a temporary too
 environment, use:
 
 ```bash
-uv tool run --python 3.14 --from . discovery_client --help
+uv tool run --python 3.15 --from . discovery_client --help
 ```
 
 To query a TAXII 1.1 discovery service, substitute your server's discovery URL

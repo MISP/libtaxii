@@ -1,6 +1,17 @@
 # Release Notes
 
-## 1.1.120 (unreleased)
+## Unreleased
+
+- Require Python 3.11 or newer and support Python 3.11 through 3.15.
+  Python 3.10 reached end of life in October 2026.
+- Raise the minimum dependency versions to `lxml>=6.2.0` (the first release
+  with Python 3.15 wheels), `python-dateutil>=2.9.0` and `six>=1.16.0`
+  (needed for `six.moves` on Python 3.12 and newer). libtaxii is tested with
+  lxml 6.2, python-dateutil 2.9 and 4.0, and six 1.16 and 1.17.
+
+## 1.2.0 (2026-11-23)
+
+[(diff)](https://github.com/MISP/libtaxii/compare/1.1.119...1.2.0)
 
 - Package the MISP-maintained fork as `misp-libtaxii` on PyPI. The Python
   import remains `libtaxii`.
