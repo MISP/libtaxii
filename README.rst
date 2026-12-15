@@ -31,29 +31,31 @@ intuitive both to Python developers and XML developers.
 Installation
 ------------
 
-The test suite runs on Python 3.11 through 3.15. Use
-`uv <https://docs.astral.sh/uv/getting-started/installation/>`_ to create a
-virtual environment and install this checkout from the repository root.
+libtaxii supports Python 3.11 through 3.15. Install the release from PyPI in
+a virtual environment, with pip or
+`uv <https://docs.astral.sh/uv/getting-started/installation/>`_:
 
 .. code-block:: bash
 
-    uv venv --python 3.15
-    source .venv/bin/activate
-    uv pip install -e .
-    python -c "import libtaxii; print(libtaxii.__version__)"
-    discovery_client --help
+    python -m pip install misp-libtaxii
+    # or, with uv:
+    uv pip install misp-libtaxii
 
-On Windows PowerShell, activate the environment with
-``.venv\Scripts\Activate.ps1``. For a published release, use
-``uv pip install misp-libtaxii`` or ``python -m pip install misp-libtaxii``.
 Python code continues to use ``import libtaxii``.
 
-To install the development tools and run the tests from the checkout:
+To set up a development environment, run ``uv sync`` from the root of a
+checkout. It creates ``.venv`` with libtaxii in editable mode and the
+development tools at the versions pinned in ``uv.lock``:
 
 .. code-block:: bash
 
-    uv pip install -r requirements.txt
+    uv sync --python 3.15
+    source .venv/bin/activate
+    discovery_client --help
     python -m pytest libtaxii
+
+On Windows PowerShell, activate the environment with
+``.venv\Scripts\Activate.ps1``.
 
 See the `installation guide
 <https://misp.github.io/libtaxii/installation.html>`_ for more examples.
@@ -65,9 +67,11 @@ Before the first release, register a GitHub pending publisher for
 ``misp-libtaxii`` with owner ``MISP``, repository ``libtaxii``, workflow
 ``publish.yml`` and environment ``pypi`` in the
 `PyPI publishing settings <https://pypi.org/manage/account/publishing/>`_.
-Publish a GitHub Release whose tag matches the version in
-``libtaxii/version.py``. The workflow builds and uploads the wheel and source
-distribution using Trusted Publishing.
+To release, set the version in ``libtaxii/version.py``, date its section in
+``docs/changes.qmd``, and publish a GitHub Release whose tag matches that
+version. The workflow builds the wheel and source distribution, checks that
+the wheel installs and runs with its dependencies from PyPI, and uploads both
+using Trusted Publishing.
 
 
 Getting Started
