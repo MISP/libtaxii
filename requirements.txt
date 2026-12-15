@@ -1,6 +1,0 @@
-Sphinx>=9.0
-pytest>=9.0
-tox>=4
-bump-my-version
-
--e .
