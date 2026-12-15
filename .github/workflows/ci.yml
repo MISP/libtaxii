@@ -10,19 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
-      - run: uv venv --python ${{ matrix.python }}
-      - run: uv pip install -e . 'pytest>=7.4'
-      - run: uv run --no-project python -m pytest libtaxii
+      - run: uv sync --locked --python ${{ matrix.python }} --no-dev --group test
+      - run: uv run --no-sync python -m pytest libtaxii
 
   docs-and-packaging:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
-      - run: uv venv --python 3.14
-      - run: uv pip install -r requirements.txt
-      - run: uv run --no-project tox -e docs,packaging
+      - run: uv sync --locked --python 3.15 --no-dev --group docs
+      - run: uv run --no-sync sphinx-build -b doctest docs docs/_build/doctest
+      - run: uv build --python 3.15
+      - run: uvx --python 3.15 twine check --strict dist/*
